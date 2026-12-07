@@ -1,10 +1,9 @@
-/* AppLayout.module.css */
 .layout {
   display: grid;
   grid-template-areas:
-    "header  header"
-    "preview inspector";
-  grid-template-columns: 1fr var(--inspector-width);
+    "header header  header"
+    "tree   preview inspector";
+  grid-template-columns: var(--tree-width) 1fr var(--inspector-width);
   grid-template-rows: var(--header-height) 1fr;
   height: 100vh;
   overflow: hidden;

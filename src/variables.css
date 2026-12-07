@@ -44,4 +44,5 @@
   /* ---------- Layout sizes ---------- */
   --header-height:   56px;
   --inspector-width: 320px;
+  --tree-width: 260px;
 }
