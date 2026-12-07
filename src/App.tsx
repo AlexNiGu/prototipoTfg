@@ -1,6 +1,6 @@
 import { Layout } from "./layout/Layout";
-import './variables.css'
-import './styles.css'
+import './styles/variables.css'
+import './styles/global.css'
 
 export default function App() {
   return <Layout />;
