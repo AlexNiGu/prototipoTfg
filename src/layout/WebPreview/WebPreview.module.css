@@ -1,0 +1,5 @@
+.preview {
+  grid-area: preview;
+  position: relative;
+  overflow: hidden;
+}
