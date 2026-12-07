@@ -1,10 +1,11 @@
+/* AppLayout.module.css */
 .layout {
   display: grid;
   grid-template-areas:
     "header  header"
     "preview inspector";
-  grid-template-columns: 1fr 320px;  /* preview takes the rest, inspector is fixed */
-  grid-template-rows: 56px 1fr;      /* header is fixed, content takes the rest */
+  grid-template-columns: 1fr var(--inspector-width);
+  grid-template-rows: var(--header-height) 1fr;
   height: 100vh;
   overflow: hidden;
 }

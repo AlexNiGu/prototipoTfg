@@ -1,6 +1,7 @@
 .inspector {
   grid-area: inspector;
   overflow-y: auto;
-  border-left: 1px solid #2a2a2a;
-  padding: 16px;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
 }
