@@ -1,9 +1,10 @@
+import { Dom3DViewer } from '../../3DVisor/Dom3DViewer/Dom3dViewer';
 import styles from './WebPreview.module.css';
 
 export function WebPreview() {
   return (
     <main className={styles.preview}>
-      {/* The 3D viewer (React Three Fiber) will go here */}
+      <Dom3DViewer />
     </main>
   );
 }

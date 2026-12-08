@@ -1,0 +1,5 @@
+.viewer {
+  position: absolute;
+  inset: 0; /* ocupa todo su contenedor */
+  background: var(--color-bg);
+}
