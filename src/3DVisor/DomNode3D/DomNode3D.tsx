@@ -22,11 +22,14 @@ interface DomNode3DProps {
 }
 
 const COLORS = {
-  base: '#141a19',
-  edge: '#24302e',
-  hover: '#7d8a87',
+  base: '#2f3b39',
+  edge: '#5c6b68',
+  hover: '#cfd8d6',
   selected: '#2dd4bf',
 };
+
+
+
 
 export function DomNode3D({
   position,
@@ -63,7 +66,7 @@ export function DomNode3D({
       <meshStandardMaterial
         color={color}
         transparent
-        opacity={selected ? 0.9 : 0.75}
+        opacity={selected ? 1 : 0.85}
       />
       <Edges color={edgeColor} />
     </mesh>
