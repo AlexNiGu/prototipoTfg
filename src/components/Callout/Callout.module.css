@@ -1,0 +1,21 @@
+.callout {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid;
+  font-size: var(--font-size-sm);
+}
+
+.info {
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.success {
+  border-left-color: var(--color-success);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.error {
+  border-left-color: var(--color-error);
+  background: rgba(248, 113, 113, 0.1);
+}
