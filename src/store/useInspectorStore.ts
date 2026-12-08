@@ -1,22 +1,24 @@
 import { create } from 'zustand';
 import type { ExtractedDom } from '../services/DomService';
 
-interface InspectorState {
-  // Datos
-  dom: ExtractedDom | null;     // árbol + tamaño de la página cargada
-  selectedId: string | null;    // id (selector) del elemento seleccionado
+export const DEFAULT_LAYER_GAP = 0.6;
 
-  // Acciones
+interface InspectorState {
+  dom: ExtractedDom | null;
+  selectedId: string | null;
+  layerGap: number;                       // ← nuevo
+
   setDom: (dom: ExtractedDom) => void;
   selectNode: (id: string | null) => void;
+  setLayerGap: (gap: number) => void;     // ← nuevo
 }
 
 export const useInspectorStore = create<InspectorState>()((set) => ({
   dom: null,
   selectedId: null,
+  layerGap: DEFAULT_LAYER_GAP,
 
-  // Al cargar otra página se borra la selección (H01)
   setDom: (dom) => set({ dom, selectedId: null }),
-
   selectNode: (id) => set({ selectedId: id }),
+  setLayerGap: (gap) => set({ layerGap: gap }),
 }));

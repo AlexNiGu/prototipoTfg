@@ -1,5 +1,24 @@
 .viewer {
   position: absolute;
-  inset: 0; /* ocupa todo su contenedor */
+  inset: 0;
   background: var(--color-bg);
+}
+
+.toolbar {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 360px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.toolbar > label {
+  flex: 1;   /* el slider ocupa el espacio que sobra */
 }
