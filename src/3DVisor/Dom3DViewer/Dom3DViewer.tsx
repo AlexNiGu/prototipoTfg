@@ -2,17 +2,8 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import styles from './Dom3DViewer.module.css';
 
-/**
- * - initializeScene()   ← fase 1 (esto)
- * - buildDomScene(nodes)
- * - createNodeObject(node)
- * - updateNode(nodeId)
- * - selectNode(nodeId)
- * - removeNode(nodeId)
- * - resetCamera()
- * - clearScene()
- * - renderScene()       ← lo hace el <Canvas> solo
- */
+
+
 export function Dom3DViewer() {
   return (
     <div className={styles.viewer}>
