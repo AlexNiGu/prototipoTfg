@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import styles from './WebPreview.module.css';
 import { Dom3DViewer } from '../../3DVisor/Dom3DViewer/Dom3DViewer';
-import { extractDom } from '../../services/DomService';
 import { useInspectorStore } from '../../store/useInspectorStore';
 import { Spinner, Callout } from '../../components';
 
@@ -13,7 +12,8 @@ export function WebPreview() {
   const [error, setError] = useState<string | null>(null);
 
   const hasDom = useInspectorStore((state) => state.dom !== null);
-  const setDom = useInspectorStore((state) => state.setDom);
+  const setSource = useInspectorStore((state) => state.setSource);
+
 
   function handleLoad() {
     const document = iframeRef.current?.contentDocument;
@@ -21,7 +21,7 @@ export function WebPreview() {
       setError('No se puede leer la página. ¿Es de otro dominio?');
       return;
     }
-    setDom(extractDom(document));   // ← ahora va al store
+    setSource(document);   // ← ahora va al store
   }
 
   return (
