@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Edges } from '@react-three/drei';
+import { useState } from "react";
+import { Edges } from "@react-three/drei";
 
 /**
  * DomNode3D (Figura 11)
@@ -14,7 +14,7 @@ type Vec3 = [number, number, number];
 
 interface DomNode3DProps {
   position: Vec3;
-  dimensions: Vec3;        // [ancho, alto, grosor]
+  dimensions: Vec3; // [ancho, alto, grosor]
   color?: string;
   selected?: boolean; // Le cambia el color a los border del contenedor usando el edgeColor
   visible?: boolean;
@@ -22,14 +22,11 @@ interface DomNode3DProps {
 }
 
 const COLORS = {
-  base: '#2f3b39',
-  edge: '#5c6b68',
-  hover: '#cfd8d6',
-  selected: '#2dd4bf',
+  base: "#2f3b39",
+  edge: "#5c6b68",
+  hover: "#cfd8d6",
+  selected: "#2dd4bf",
 };
-
-
-
 
 export function DomNode3D({
   position,
@@ -42,24 +39,28 @@ export function DomNode3D({
   const [hovered, setHovered] = useState(false);
 
   // updateAppearance(): el color del borde depende del estado
-  const edgeColor = selected ? COLORS.selected : hovered ? COLORS.hover : COLORS.edge;
+  const edgeColor = selected
+    ? COLORS.selected
+    : hovered
+      ? COLORS.hover
+      : COLORS.edge;
 
   return (
     <mesh
       position={position}
       visible={visible}
       onClick={(e) => {
-        e.stopPropagation();   // que el clic no atraviese a los nodos de detrás
+        e.stopPropagation(); // que el clic no atraviese a los nodos de detrás
         onSelect?.();
       }}
       onPointerOver={(e) => {
         e.stopPropagation();
         setHovered(true);
-        document.body.style.cursor = 'pointer';
+        document.body.style.cursor = "pointer";
       }}
       onPointerOut={() => {
         setHovered(false);
-        document.body.style.cursor = 'auto';
+        document.body.style.cursor = "auto";
       }}
     >
       <boxGeometry args={dimensions} />

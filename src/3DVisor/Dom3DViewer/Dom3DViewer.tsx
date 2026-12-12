@@ -1,12 +1,12 @@
-import { useMemo, useRef, type ComponentRef } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import { DomNode3D } from '../DomNode3D/DomNode3D';
-import { SelectionLabel } from './SelectionLabel';
-import { ViewerToolbar } from './ViewerToolbar';
-import { mapTreeToScene } from '../../services/SceneMapperService';
-import { useInspectorStore } from '../../store/useInspectorStore';
-import styles from './Dom3DViewer.module.css';
+import { useMemo, useRef, type ComponentRef } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import { DomNode3D } from "../DomNode3D/DomNode3D";
+import { SelectionLabel } from "./SelectionLabel";
+import { ViewerToolbar } from "./ViewerToolbar";
+import { mapTreeToScene } from "../../services/SceneMapperService";
+import { useInspectorStore } from "../../store/useInspectorStore";
+import styles from "./Dom3DViewer.module.css";
 
 export function Dom3DViewer() {
   const dom = useInspectorStore((state) => state.dom);
@@ -52,7 +52,10 @@ export function Dom3DViewer() {
 
         {selectedNode && <SelectionLabel node={selectedNode} />}
 
-        <gridHelper args={[30, 30, '#24302e', '#1b2321']} position={[0, -5, 0]} />
+        <gridHelper
+          args={[30, 30, "#24302e", "#1b2321"]}
+          position={[0, -5, 0]}
+        />
         <OrbitControls ref={controlsRef} makeDefault />
       </Canvas>
 

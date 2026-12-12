@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import clsx from 'clsx';
-import styles from './Tabs.module.css';
+import type { ReactNode } from "react";
+import clsx from "clsx";
+import styles from "./Tabs.module.css";
 
 export function TabGroup({ children }: { children: ReactNode }) {
   return (

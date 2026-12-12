@@ -1,7 +1,7 @@
 export interface Rect {
-  x: number;      // px desde la izquierda de la página
-  y: number;      // px desde arriba de la página
-  width: number;  // px
+  x: number; // px desde la izquierda de la página
+  y: number; // px desde arriba de la página
+  width: number; // px
   height: number; // px
 }
 

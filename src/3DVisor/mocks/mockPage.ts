@@ -1,7 +1,6 @@
 // ARCHIVO GENERADO ENTERAMENTE CON IA para probar el servicio y el desglose de una página DOM
 
-
-import type { DomElementData, PageSize } from '../../services/types';
+import type { DomElementData, PageSize } from "../../services/types";
 
 export const mockPageSize: PageSize = { width: 1280, height: 800 };
 

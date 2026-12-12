@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import clsx from 'clsx';
-import styles from './Chip.module.css';
+import type { ReactNode } from "react";
+import clsx from "clsx";
+import styles from "./Chip.module.css";
 
 interface ChipProps {
   selected?: boolean;
@@ -9,9 +9,12 @@ interface ChipProps {
 }
 
 export function Chip({ selected = false, onClick, children }: ChipProps) {
-  const Tag = onClick ? 'button' : 'span';
+  const Tag = onClick ? "button" : "span";
   return (
-    <Tag className={clsx(styles.chip, selected && styles.selected)} onClick={onClick}>
+    <Tag
+      className={clsx(styles.chip, selected && styles.selected)}
+      onClick={onClick}
+    >
       {children}
     </Tag>
   );

@@ -1,7 +1,6 @@
-import { useInspectorStore } from '../../store/useInspectorStore';
-import { TreeNode } from './TreeNode';
-import styles from './ElementTree.module.css';
-
+import { useInspectorStore } from "../../store/useInspectorStore";
+import { TreeNode } from "./TreeNode";
+import styles from "./ElementTree.module.css";
 
 export function ElementTree() {
   const tree = useInspectorStore((state) => state.dom?.tree);

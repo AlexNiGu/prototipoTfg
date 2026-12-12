@@ -1,4 +1,4 @@
-import styles from './ProgressBar.module.css';
+import styles from "./ProgressBar.module.css";
 
 interface ProgressBarProps {
   value: number;

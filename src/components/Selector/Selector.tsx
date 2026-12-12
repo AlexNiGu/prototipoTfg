@@ -1,4 +1,4 @@
-import styles from './Selector.module.css';
+import styles from "./Selector.module.css";
 
 interface Option {
   value: string;
@@ -13,7 +13,11 @@ interface SelectorProps {
 
 export function Selector({ value, options, onChange }: SelectorProps) {
   return (
-    <select className={styles.selector} value={value} onChange={(e) => onChange(e.target.value)}>
+    <select
+      className={styles.selector}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
           {option.label}

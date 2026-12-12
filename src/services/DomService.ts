@@ -1,7 +1,7 @@
 /**
  * Extrae y transforma el DOM de la página cargada. Recibe datos y devuelve datos, sin JSX.
  */
-import type { DomElementData, PageSize } from './types';
+import type { DomElementData, PageSize } from "./types";
 
 export interface ExtractedDom {
   tree: DomElementData;
@@ -10,7 +10,14 @@ export interface ExtractedDom {
 
 // Etiquetas que existen en el DOM pero no se pintan
 const IGNORED_TAGS = new Set([
-  'HEAD', 'SCRIPT', 'STYLE', 'META', 'LINK', 'TITLE', 'NOSCRIPT', 'TEMPLATE',
+  "HEAD",
+  "SCRIPT",
+  "STYLE",
+  "META",
+  "LINK",
+  "TITLE",
+  "NOSCRIPT",
+  "TEMPLATE",
 ]);
 
 /**
@@ -27,7 +34,7 @@ export function generateSelector(element: Element): string {
     const parent: Element | null = current.parentElement;
 
     if (!parent) {
-      parts.unshift(tag);  // hemos llegado a <html>
+      parts.unshift(tag); // hemos llegado a <html>
       break;
     }
 
@@ -36,7 +43,7 @@ export function generateSelector(element: Element): string {
     current = parent;
   }
 
-  return parts.join(' > ');
+  return parts.join(" > ");
 }
 
 /** Convierte un elemento (y todos sus hijos) en DomElementData. */
@@ -47,7 +54,7 @@ export function processElement(element: Element): DomElementData {
   return {
     id: generateSelector(element),
     tag: element.tagName.toLowerCase(),
-    className: element.getAttribute('class') ?? undefined,
+    className: element.getAttribute("class") ?? undefined,
     rect: {
       // getBoundingClientRect es relativo a la ventana: sumamos el scroll
       // para que sea relativo a la página entera

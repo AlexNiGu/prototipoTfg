@@ -1,4 +1,4 @@
-import styles from './Slider.module.css';
+import styles from "./Slider.module.css";
 
 interface SliderProps {
   label: string;
@@ -10,7 +10,15 @@ interface SliderProps {
   onChange: (value: number) => void;
 }
 
-export function Slider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }: SliderProps) {
+export function Slider({
+  label,
+  value,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "",
+  onChange,
+}: SliderProps) {
   return (
     <label className={styles.slider}>
       <span className={styles.label}>{label}</span>
@@ -22,7 +30,10 @@ export function Slider({ label, value, min = 0, max = 100, step = 1, unit = '', 
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
       />
-      <span className={styles.value}>{value}{unit}</span>
+      <span className={styles.value}>
+        {value}
+        {unit}
+      </span>
     </label>
   );
 }

@@ -4,8 +4,16 @@
 
 // Propiedades que muestra el inspector (alcance de H04)
 export const INSPECTED_PROPERTIES = [
-  'display', 'position', 'width', 'height', 'margin', 'padding',
-  'border', 'box-sizing', 'overflow', 'z-index',
+  "display",
+  "position",
+  "width",
+  "height",
+  "margin",
+  "padding",
+  "border",
+  "box-sizing",
+  "overflow",
+  "z-index",
 ];
 
 // Valores inline originales, para poder restablecer:
@@ -17,19 +25,33 @@ export function getElement(document: Document, id: string): HTMLElement | null {
 }
 
 /** Valores calculados por el navegador para las propiedades del inspector. */
-export function getBoxModel(element: HTMLElement, extra: string[] = []): Record<string, string> {
+export function getBoxModel(
+  element: HTMLElement,
+  extra: string[] = [],
+): Record<string, string> {
   const computed = element.ownerDocument.defaultView!.getComputedStyle(element);
-  const properties = [...INSPECTED_PROPERTIES, ...extra.filter((p) => !INSPECTED_PROPERTIES.includes(p))];
+  const properties = [
+    ...INSPECTED_PROPERTIES,
+    ...extra.filter((p) => !INSPECTED_PROPERTIES.includes(p)),
+  ];
 
-  return Object.fromEntries(properties.map((p) => [p, computed.getPropertyValue(p)]));
+  return Object.fromEntries(
+    properties.map((p) => [p, computed.getPropertyValue(p)]),
+  );
 }
 
 export type ApplyResult = { ok: true } | { ok: false; error: string };
 
-export function applyStyle(element: HTMLElement, property: string, value: string): ApplyResult {
-
+export function applyStyle(
+  element: HTMLElement,
+  property: string,
+  value: string,
+): ApplyResult {
   if (!CSS.supports(property, value)) {
-    return { ok: false, error: `"${value}" no es un valor válido para ${property}` };
+    return {
+      ok: false,
+      error: `"${value}" no es un valor válido para ${property}`,
+    };
   }
 
   let saved = originals.get(element);
@@ -51,8 +73,8 @@ export function removeStyle(element: HTMLElement, property: string): void {
   if (!saved?.has(property)) return;
 
   const original = saved.get(property)!;
-  if (original === '') {
-    element.style.removeProperty(property);   // no tenía estilo inline
+  if (original === "") {
+    element.style.removeProperty(property); // no tenía estilo inline
   } else {
     element.style.setProperty(property, original);
   }
@@ -64,7 +86,9 @@ export function removeStyle(element: HTMLElement, property: string): void {
 /** Deshace todos los cambios de todos los elementos (H06). */
 export function restoreAllStyles(): void {
   originals.forEach((saved, element) => {
-    saved.forEach((_, property) => removeStyle(element as HTMLElement, property));
+    saved.forEach((_, property) =>
+      removeStyle(element as HTMLElement, property),
+    );
   });
   originals.clear();
 }

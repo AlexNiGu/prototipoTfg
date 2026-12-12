@@ -1,10 +1,10 @@
-import type { DomElementData, PageSize } from './types';
+import type { DomElementData, PageSize } from "./types";
 
 type Vec3 = [number, number, number];
 
 export interface SceneNode {
   id: string;
-  label: string;          // ← nuevo: "article.feature-card"
+  label: string; // ← nuevo: "article.feature-card"
   position: Vec3;
   dimensions: Vec3;
   color: string;
@@ -15,22 +15,22 @@ const NODE_THICKNESS = 0.05;
 
 export function mapColor(node: DomElementData): string {
   switch (node.tag) {
-    case 'header':
-    case 'footer':
-    case 'nav':
-      return '#3b6e8f';   // azul
-    case 'section':
-    case 'main':
-      return '#4a5a57';   // gris verdoso
-    case 'article':
-      return '#3f8f6b';   // verde
+    case "header":
+    case "footer":
+    case "nav":
+      return "#3b6e8f"; // azul
+    case "section":
+    case "main":
+      return "#4a5a57"; // gris verdoso
+    case "article":
+      return "#3f8f6b"; // verde
     default:
-      return '#2f3b39';   // contenedores (html, body)
+      return "#2f3b39"; // contenedores (html, body)
   }
 }
 
 function getLabel(node: DomElementData): string {
-  const firstClass = node.className?.split(' ')[0];
+  const firstClass = node.className?.split(" ")[0];
   return firstClass ? `${node.tag}.${firstClass}` : node.tag;
 }
 

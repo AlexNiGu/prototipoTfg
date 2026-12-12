@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import clsx from 'clsx';
-import styles from './Typography.module.css';
+import type { ReactNode } from "react";
+import clsx from "clsx";
+import styles from "./Typography.module.css";
 
 interface TitleProps {
   level?: 1 | 2 | 3;
@@ -9,7 +9,9 @@ interface TitleProps {
 
 export function Title({ level = 2, children }: TitleProps) {
   const Tag = `h${level}` as const;
-  return <Tag className={clsx(styles.title, styles[`h${level}`])}>{children}</Tag>;
+  return (
+    <Tag className={clsx(styles.title, styles[`h${level}`])}>{children}</Tag>
+  );
 }
 
 interface TextProps {
@@ -20,7 +22,9 @@ interface TextProps {
 
 export function Text({ muted = false, mono = false, children }: TextProps) {
   return (
-    <p className={clsx(styles.text, muted && styles.muted, mono && styles.mono)}>
+    <p
+      className={clsx(styles.text, muted && styles.muted, mono && styles.mono)}
+    >
       {children}
     </p>
   );
