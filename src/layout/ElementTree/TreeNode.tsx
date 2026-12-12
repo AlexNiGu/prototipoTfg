@@ -1,4 +1,3 @@
-// src/layout/ElementTree/TreeNode.tsx
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { useInspectorStore } from '../../store/useInspectorStore';

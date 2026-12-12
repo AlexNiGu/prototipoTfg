@@ -1,4 +1,3 @@
-// src/layout/ElementTree/ElementTree.tsx
 import { useInspectorStore } from '../../store/useInspectorStore';
 import { TreeNode } from './TreeNode';
 import styles from './ElementTree.module.css';
