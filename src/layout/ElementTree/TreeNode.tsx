@@ -13,7 +13,7 @@ export function TreeNode({ node, depth }: TreeNodeProps) {
   const [isOpen, setIsOpen] = useState(true);
   const rowRef = useRef<HTMLDivElement>(null);
 
-  // Cada nodo solo se suscribe a "¿estoy seleccionado yo?"
+
   const isSelected = useInspectorStore((state) => state.selectedId === node.id);
   const selectNode = useInspectorStore((state) => state.selectNode);
 
