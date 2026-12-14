@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reto 1 · Ancho y alto</title>
+  <!-- RETO 1: 2 errores con width y height. Soluciones en docs/RETOS.md -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; background: #f6f3ee; }
+    h1, h2, p { margin: 0; }
+
+    .header { height: 64px; padding: 20px 48px; background: #1f3340; color: #fff; }
+    .main { padding: 40px 48px; }
+
+    .banner { height: 40px; padding: 24px; margin-bottom: 32px; background: #dfe8e3; }
+    .banner h1 { margin-bottom: 16px; }
+    .banner p { margin-bottom: 8px; }
+
+    .cards { display: flex; gap: 24px; }
+    .card { flex-shrink: 0; width: 300px; height: 200px; padding: 16px; background: #fff; border: 1px solid #c8d2cf; }
+    .card-wide { width: 2000px; }
+
+    .footer { height: 64px; padding: 20px 48px; background: #1f3340; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="header">Tienda Acme</header>
+
+  <main class="main">
+    <section class="banner">
+      <h1>Rebajas de invierno</h1>
+      <p>Hasta un 40 % de descuento en abrigos y accesorios.</p>
+      <p>Válido hasta el 31 de enero.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card"><h2>Abrigo</h2></article>
+      <article class="card card-wide"><h2>Bufanda</h2></article>
+      <article class="card"><h2>Gorro</h2></article>
+    </section>
+  </main>
+
+  <footer class="footer">© Tienda Acme</footer>
+</body>
+</html>
