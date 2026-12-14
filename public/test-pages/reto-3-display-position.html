@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reto 2 · Margin y padding</title>
+  <!-- RETO 2: 2 errores con margin y padding. Soluciones en docs/RETOS.md -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, serif; background: #fbfaf7; }
+    h1, h2, p { margin: 0; }
+
+    .header { height: 64px; padding: 20px 48px; background: #2b2d42; color: #fff; }
+    .main { padding: 40px 48px; }
+
+    .title { margin-left: 900px; margin-bottom: 24px; }
+
+    .article { width: 700px; height: 200px; padding: 24px 24px 24px 600px; margin-bottom: 24px; background: #fff; border: 1px solid #d8d4ca; }
+
+    .quote { width: 700px; padding: 24px; background: #efece6; }
+
+    .footer { height: 64px; padding: 20px 48px; background: #2b2d42; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="header">El blog del CSS</header>
+
+  <main class="main">
+    <h1 class="title">Mi primer artículo</h1>
+    <article class="article"><p>Las cajas de CSS tienen contenido, padding, borde y margen. Si alguno de ellos es demasiado grande, el resto del diseño se resiente.</p></article>
+    <blockquote class="quote"><p>«Todo en la web es una caja.»</p></blockquote>
+  </main>
+
+  <footer class="footer">© El blog del CSS</footer>
+</body>
+</html>

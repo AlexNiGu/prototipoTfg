@@ -2,32 +2,51 @@ import { useRef, useState } from "react";
 import styles from "./WebPreview.module.css";
 import { Dom3DViewer } from "../../3DVisor/Dom3DViewer/Dom3DViewer";
 import { useInspectorStore } from "../../store/useInspectorStore";
-import { Spinner, Callout } from "../../components";
+import { Spinner, Callout, Selector } from "../../components";
 
-const TEST_PAGE_URL = `${import.meta.env.BASE_URL}test-pages/landing.html`;
+// Páginas de prueba disponibles (public/test-pages). H01
+const TEST_PAGES = [
+  { value: "landing.html", label: "Página de ejemplo" },
+  { value: "reto-1-tienda.html", label: "Reto 1 · Modelo de caja" },
+  { value: "reto-2-blog.html", label: "Reto 2 · Floats y posicionamiento" },
+  { value: "reto-3-dashboard.html", label: "Reto 3 · Flexbox y Grid" },
+];
+
+// BASE_URL respeta la ruta de GitHub Pages (/prototipoTfg/)
+const TEST_PAGES_URL = `${import.meta.env.BASE_URL}test-pages/`;
 const VIEWPORT = { width: 1280, height: 800 };
 
 export function WebPreview() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [page, setPage] = useState(TEST_PAGES[0].value);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const hasDom = useInspectorStore((state) => state.dom !== null);
   const setSource = useInspectorStore((state) => state.setSource);
 
+  function changePage(value: string) {
+    if (value === page) return;
+    setError(null);
+    setIsLoading(true);
+    setPage(value); // al cambiar src, el iframe carga la nueva página y lanza onLoad
+  }
+
   function handleLoad() {
+    setIsLoading(false);
     const document = iframeRef.current?.contentDocument;
     if (!document) {
       setError("No se puede leer la página. ¿Es de otro dominio?");
       return;
     }
-    setSource(document); // ← ahora va al store
+    setSource(document); // mide la página nueva, borra la selección y el historial
   }
 
   return (
     <main className={styles.preview}>
       <iframe
         ref={iframeRef}
-        src={TEST_PAGE_URL}
+        src={TEST_PAGES_URL + page}
         title="Página de prueba"
         width={VIEWPORT.width}
         height={VIEWPORT.height}
@@ -35,7 +54,9 @@ export function WebPreview() {
         onLoad={handleLoad}
       />
 
-      {!hasDom && !error && (
+      {hasDom && !error && <Dom3DViewer />}
+
+      {isLoading && !error && (
         <div className={styles.status}>
           <Spinner size={24} />
         </div>
@@ -46,7 +67,9 @@ export function WebPreview() {
         </div>
       )}
 
-      {hasDom && <Dom3DViewer />}
+      <div className={styles.pageBar}>
+        <Selector value={page} options={TEST_PAGES} onChange={changePage} />
+      </div>
     </main>
   );
 }

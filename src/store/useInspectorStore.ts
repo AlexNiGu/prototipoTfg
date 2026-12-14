@@ -1,4 +1,3 @@
-// src/store/useInspectorStore.ts
 import { create } from "zustand";
 import { extractDom, type ExtractedDom } from "../services/DomService";
 import { clearHistory } from "../services/StyleService";
