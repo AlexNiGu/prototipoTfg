@@ -7,9 +7,9 @@ import { Spinner, Callout, Selector } from "../../components";
 // Páginas de prueba disponibles (public/test-pages). H01
 const TEST_PAGES = [
   { value: "landing.html", label: "Página de ejemplo" },
-  { value: "reto-1-tienda.html", label: "Reto 1 · Modelo de caja" },
-  { value: "reto-2-blog.html", label: "Reto 2 · Floats y posicionamiento" },
-  { value: "reto-3-dashboard.html", label: "Reto 3 · Flexbox y Grid" },
+  { value: "reto-1-tamanos.html", label: "Reto 1 · Ancho y alto" },
+  { value: "reto-2-espaciado.html", label: "Reto 2 · Margin y padding" },
+  { value: "reto-3-display-position.html", label: "Reto 3 · Display y position" },
 ];
 
 // BASE_URL respeta la ruta de GitHub Pages (/prototipoTfg/)
