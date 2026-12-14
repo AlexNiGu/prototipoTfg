@@ -13,8 +13,9 @@ export function TreeNode({ node, depth }: TreeNodeProps) {
   const [isOpen, setIsOpen] = useState(true);
   const rowRef = useRef<HTMLDivElement>(null);
 
-
+  // Cada nodo solo se suscribe a "¿estoy seleccionado?" y "¿estoy modificado?"
   const isSelected = useInspectorStore((state) => state.selectedId === node.id);
+  const isModified = useInspectorStore((state) => state.modifiedIds.includes(node.id));
   const selectNode = useInspectorStore((state) => state.selectNode);
 
   const hasChildren = node.children.length > 0;
@@ -29,7 +30,7 @@ export function TreeNode({ node, depth }: TreeNodeProps) {
     <li>
       <div
         ref={rowRef}
-        className={clsx(styles.row, isSelected && styles.selected)}
+        className={clsx(styles.row, isSelected && styles.selected, isModified && styles.modified)}
         style={{ paddingLeft: `calc(${depth} * var(--space-3))` }}
         onClick={() => selectNode(node.id)}
       >
@@ -48,6 +49,7 @@ export function TreeNode({ node, depth }: TreeNodeProps) {
         )}
         <span className={styles.tag}>{node.tag}</span>
         {firstClass && <span className={styles.className}>.{firstClass}</span>}
+        {isModified && <span className={styles.modifiedDot} title="Estilos modificados" />}
       </div>
 
       {hasChildren && isOpen && (

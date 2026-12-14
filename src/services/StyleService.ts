@@ -1,3 +1,5 @@
+import { generateSelector } from "./DomService";
+
 /**
  * Lee y modifica los estilos de los elementos. Recibe datos y devuelve datos, sin JSX.
  */
@@ -95,6 +97,11 @@ export function restoreAllStyles(): void {
 
 export function getModifiedProperties(element: HTMLElement): string[] {
   return [...(originals.get(element)?.keys() ?? [])];
+}
+
+/** Ids (selectores) de los elementos que tienen algún estilo modificado. */
+export function getModifiedIds(): string[] {
+  return [...originals.keys()].map(generateSelector);
 }
 
 /** Olvida el historial (al cargar otra página, los elementos ya no existen). */

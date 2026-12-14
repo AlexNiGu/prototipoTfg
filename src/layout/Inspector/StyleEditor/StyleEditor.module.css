@@ -27,7 +27,12 @@
 }
 
 .modified {
-  color: var(--color-accent);
+  color: var(--color-modified);
+}
+
+.modifiedInput {
+  border-color: var(--color-modified);
+  background: var(--color-modified-soft);
 }
 
 .undo {

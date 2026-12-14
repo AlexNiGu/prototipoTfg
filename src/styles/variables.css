@@ -14,6 +14,8 @@
   --color-accent-soft:   rgba(45, 212, 191, 0.12); /* selected row background */
   --color-success:       #4ade80;  /* "Connected", "Applied" */
   --color-error:         #f87171;  /* invalid CSS value */
+  --color-modified:      #fbbf24;  /* properties and elements changed by the user */
+  --color-modified-soft: rgba(251, 191, 36, 0.12);
 
   /* ---------- Box model colors (inspector) ---------- */
   --color-box-margin:    #3a2f1f;

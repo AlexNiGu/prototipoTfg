@@ -68,6 +68,7 @@ export function StyleEditor() {
               <TextInput
                 key={`${selectedId}-${value}`}   // al cambiar el valor real, se rellena de nuevo
                 defaultValue={value}
+                className={clsx(isModified && styles.modifiedInput)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') updateProperty(property, e.currentTarget.value);
                 }}

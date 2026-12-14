@@ -56,3 +56,17 @@
 .selected .className {
   color: var(--color-accent);
 }
+
+.modified .tag,
+.modified .className {
+  color: var(--color-modified);
+}
+
+.modifiedDot {
+  width: 6px;
+  height: 6px;
+  margin-left: var(--space-1);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-modified);
+}
